@@ -101,12 +101,12 @@ class mediawiki::jobqueue::runner (
             }
 
             mediawiki::periodic_job { 'fail-stalled-imports':
-                command  => "/usr/bin/php /srv/mediawiki/${version}/maintenance/run.php ImportDump:FailStalledImports --wiki metawiki",
+                command  => "/usr/bin/php /srv/mediawiki/${version}/maintenance/run.php RequestImport:FailStalledImports --wiki metawiki",
                 interval => '*-*-* *:25:00',
             }
 
             mediawiki::periodic_job { 'expire-import-images':
-                command  => "/usr/bin/php /srv/mediawiki/${version}/maintenance/run.php ImportDump:ExpireFiles --wiki metawiki --type=images",
+                command  => "/usr/bin/php /srv/mediawiki/${version}/maintenance/run.php RequestImport:ExpireFiles --wiki metawiki --type=images",
                 interval => '*-*-* 03:15:00',
             }
 
@@ -155,12 +155,12 @@ class mediawiki::jobqueue::runner (
             }
 
             mediawiki::periodic_job { 'fail-stalled-imports':
-                command  => "/usr/bin/php /srv/mediawiki/${version}/maintenance/run.php ImportDump:FailStalledImports --wiki metawikibeta",
+                command  => "/usr/bin/php /srv/mediawiki/${version}/maintenance/run.php RequestImport:FailStalledImports --wiki metawikibeta",
                 interval => '*-*-* *:25:00',
             }
 
             mediawiki::periodic_job { 'expire-import-images':
-                command  => "/usr/bin/php /srv/mediawiki/${version}/maintenance/run.php ImportDump:ExpireFiles --wiki metawikibeta --type=images",
+                command  => "/usr/bin/php /srv/mediawiki/${version}/maintenance/run.php RequestImport:ExpireFiles --wiki metawikibeta --type=images",
                 interval => '*-*-* 03:15:00',
             }
         }
