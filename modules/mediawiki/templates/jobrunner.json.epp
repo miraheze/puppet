@@ -14,16 +14,18 @@
             "exclude": [
                 "AssembleUploadChunks",
                 "DataDumpGenerateJob",
-                "ImportDumpAssembleChunks",
-                "ImportDumpJob",
-                "ImportDumpNotifyJob",
+                "ImportImagesJob",
+                "ImportXmlJob",
+                "NotifyRequestJob",
                 "parsoidCachePrewarm",
+                "ProcessUploadJob",
                 "PublishStashedFile",
                 "RecordLintJob",
                 "RequestWikiAIJob",
                 "refreshLinks",
                 "refreshLinksDynamic",
                 "refreshLinksPrioritized",
+                "StoreImportOutputJob",
                 "uploadFromUrl",
                 "webVideoTranscode",
                 "webVideoTranscodePrioritized",
@@ -63,28 +65,30 @@
                 "CreateWikiJob"
             ]
         },
-        "importdump": {
-            // Number of runner processes in this group
-            "runners": 1,
-            // Job types to include ("*" means "all")
-            "include": [
-                "ImportDumpJob"
-            ]
-        },
-        "importdumpassemble": {
+        "requestimport": {
             // Number of runner processes in this group
             "runners": 2,
             // Job types to include ("*" means "all")
             "include": [
-                "ImportDumpAssembleChunks"
+                "ImportImagesJob",
+                "ImportXmlJob"
             ]
         },
-        "importdumpnotify": {
+        "requestimportprocess": {
             // Number of runner processes in this group
             "runners": 2,
             // Job types to include ("*" means "all")
             "include": [
-                "ImportDumpNotifyJob"
+                "ProcessUploadJob"
+            ]
+        },
+        "requestimportnotify": {
+            // Number of runner processes in this group
+            "runners": 2,
+            // Job types to include ("*" means "all")
+            "include": [
+                "NotifyRequestJob",
+                "StoreImportOutputJob"
             ]
         },
         "managewiki": {
@@ -141,9 +145,10 @@
         "claimTTL": {
             "*": 3600,
             "DataDumpGenerateJob": 86400,
-            "ImportDumpAssembleChunks": 7200,
-            "ImportDumpJob": 259200,
+            "ImportImagesJob": 86400,
+            "ImportXmlJob": 259200,
             "NamespaceMigrationJob": 9000,
+            "ProcessUploadJob": 7200,
             "webVideoTranscode": 86400,
             "webVideoTranscodePrioritized": 86400
         },
@@ -152,9 +157,10 @@
             "*": 300,
             "cirrusSearchElasticaWrite": 600,
             "DataDumpGenerateJob": 86400,
-            "ImportDumpAssembleChunks": 3600,
-            "ImportDumpJob": 259200,
+            "ImportImagesJob": 86400,
+            "ImportXmlJob": 259200,
             "NamespaceMigrationJob": 9000,
+            "ProcessUploadJob": 3600,
             "webVideoTranscode": 86400,
             "webVideoTranscodePrioritized": 86400
         },
@@ -162,8 +168,10 @@
         "memory": {
             "*": "1200M",
             "cirrusSearchElasticaWrite": "1400M",
-            "ImportDumpJob": "2000M",
+            "ImportImagesJob": "2000M",
+            "ImportXmlJob": "2000M",
             "parsoidCachePrewarm": "1400M",
+            "ProcessUploadJob": "2000M",
             "refreshLinks": "1400M",
             "refreshLinksDynamic": "1400M",
             "refreshLinksPrioritized": "1400M",
