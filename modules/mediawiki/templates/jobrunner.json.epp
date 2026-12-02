@@ -15,6 +15,7 @@
                 "AssembleUploadChunks",
                 "DataDumpGenerateJob",
                 "ImportImagesJob",
+                "ImportRemoteJob",
                 "ImportXmlJob",
                 "NotifyRequestJob",
                 "parsoidCachePrewarm",
@@ -71,6 +72,7 @@
             // Job types to include ("*" means "all")
             "include": [
                 "ImportImagesJob",
+                "ImportRemoteJob",
                 "ImportXmlJob"
             ]
         },
@@ -145,7 +147,8 @@
         "claimTTL": {
             "*": 3600,
             "DataDumpGenerateJob": 86400,
-            "ImportImagesJob": 86400,
+            "ImportImagesJob": 259200,
+            "ImportRemoteJob": 259200,
             "ImportXmlJob": 259200,
             "NamespaceMigrationJob": 9000,
             "ProcessUploadJob": 7200,
@@ -157,7 +160,8 @@
             "*": 300,
             "cirrusSearchElasticaWrite": 600,
             "DataDumpGenerateJob": 86400,
-            "ImportImagesJob": 86400,
+            "ImportImagesJob": 259200,
+            "ImportRemoteJob": 259200,
             "ImportXmlJob": 259200,
             "NamespaceMigrationJob": 9000,
             "ProcessUploadJob": 3600,
@@ -169,6 +173,7 @@
             "*": "1200M",
             "cirrusSearchElasticaWrite": "1400M",
             "ImportImagesJob": "2000M",
+            "ImportRemoteJob": "2000M",
             "ImportXmlJob": "2000M",
             "parsoidCachePrewarm": "1400M",
             "ProcessUploadJob": "2000M",
