@@ -3,7 +3,7 @@ class role::speedscope (
   String $bind_host = '127.0.0.1',
   Integer $port = 3000,
   String $image = 'ghcr.io/weirdgloop/speedscope-service',
-  String $version = 'main@sha256:b95cb6528df15063a86d1ec7a44f0b94ffe7b803b3297c1e1f01f7cacf2d3b8f',
+  String $version = 'main@sha256:391c3e524dadff2f1956914449861c7b7d54abc376abfa48e271590ddd7febda',
 ) {
   ssl::wildcard { 'speedscope wildcard': }
 
