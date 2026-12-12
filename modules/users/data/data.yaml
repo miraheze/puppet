@@ -2,12 +2,12 @@ groups:
   ops:
     gid: 2000
     description: roots, sudo everywhere
-    members: [agent, paladox, reception, rhinos, somerandomdeveloper, universalomega, void]
+    members: [agent, paladox, petramagna, reception, rhinos, somerandomdeveloper, universalomega, void]
     privileges: ['ALL = (ALL) NOPASSWD: ALL']
   mediawiki-admins:
     gid: 2001
     description: sudo on MediaWiki servers
-    members: [blankeclair, jenny, macfan, oa, petramagna, skye, waki285]
+    members: [blankeclair, jenny, macfan, oa, skye, waki285]
     privileges: ['ALL = (www-data) NOPASSWD: ALL',
                  'ALL = (mwdeploy) NOPASSWD: ALL',
                  'ALL = (ALL) NOPASSWD: /usr/sbin/service apache2 *',
@@ -40,7 +40,7 @@ groups:
   bastion:
     gid: 2005
     description: users who require bastion access
-    members: [blankeclair, elisapoly, jenny, macfan, oa, petramagna, pixldev, skye, waki285]
+    members: [blankeclair, elisapoly, jenny, macfan, oa, pixldev, skye, waki285]
     privileges: []
   ssl-admins:
     gid: 2006
