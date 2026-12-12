@@ -87,6 +87,11 @@ node /^mwtask1[5678]1\.fsslc\.wtnet$/ {
     role(mediawiki_task)
 }
 
+node 'mwtask171.fsslc.wtnet' {
+    role(mediawiki_task)
+    include role::chart
+}
+
 node /^ns[12]\.wikitide\.net$/ {
     include base
     include role::dns
