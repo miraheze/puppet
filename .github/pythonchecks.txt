@@ -2,7 +2,7 @@
 pytest==9.2.0
 wheel==0.48.0
 flake8==7.5.0
-flake8-unused-arguments==0.0.14
+flake8-unused-arguments==0.0.15
 flake8-sfs==1.0.1
 flake8-builtins==3.2.0
 flake8-comprehensions==3.17.0
@@ -16,13 +16,13 @@ flake8-type-checking==3.3.0
 mypy==2.4.1
 types-requests==2.33.0.20261030
 types-PyYAML==6.0.12.20261206
-pytest-xdist==3.8.0
+pytest-xdist==3.9.0
 flake8-noqa==1.5.0
 coverage==7.18.0
 setuptools==84.2.1
 ## ACTUAL
 requests==2.34.2
-filelock==4.5.0
+filelock==4.5.3
 langcodes==3.5.1
 PyYAML==6.0.4
 internetarchive==5.13.0
