@@ -4,6 +4,7 @@ class role::mediawiki_task (
     Boolean $use_mcrouter = lookup('role::mediawiki::use_mcrouter', {'default_value' => false}),
 ) {
     include base
+    include role::chart
     include role::mathoid
 
     if $use_mcrouter {
