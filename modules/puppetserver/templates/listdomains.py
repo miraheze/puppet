@@ -172,7 +172,8 @@ def update_auto_redirects(existing_auto_redirects: dict, candidate_domains: set[
         if not dbname:
             continue
         # Only supports miraheze.org. Wikitide should be manually redirected.
-        url = f"{dbname.removesuffix('wiki')}.miraheze.org"
+        subdomain = dbname.removesuffix('wiki').replace('_', '-')
+        url = f"{subdomain}.miraheze.org"
         if url in manual_domains:
             # There is duplication removal for the target custom domain, but not the source MH domain, so we remove it here.
             continue
