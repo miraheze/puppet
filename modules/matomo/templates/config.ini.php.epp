@@ -15,7 +15,6 @@ collation = "utf8mb4_general_ci"
 [General]
 browser_archiving_disabled_enforce = 1
 enable_browser_archiving_triggering = 0
-enable_sql_optimize_queries = 0
 force_ssl = 1
 noreply_email_address = "noreply@wikitide.org"
 assume_secure_protocol = 1
