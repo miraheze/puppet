@@ -12,7 +12,7 @@ class role::graylog {
     class { 'mongodb::globals':
         manage_package_repo => true,
         repo_version        => lookup('mongodb_repo_version', {'default_value' => '8.3'}),
-        version             => lookup('mongodb_version', {'default_value' => '8.3.17'}),
+        version             => lookup('mongodb_version', {'default_value' => '8.3.18'}),
     }
     -> class { 'mongodb::server':
         bind_ip => ['127.0.0.1'],

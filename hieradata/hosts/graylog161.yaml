@@ -6,7 +6,7 @@ base::dns::forward_use_internal: true
 
 mongodb::repo::aptkey_options: 'http-proxy="http://bastion.fsslc.wtnet:8080"'
 mongodb_repo_version: '8.3'
-mongodb_version: '8.3.17'
+mongodb_version: '8.3.18'
 
 elasticsearch_host: 'https://opensearch.wikitide.net'
 nginx::client_max_body_size: "0"
