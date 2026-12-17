@@ -103,6 +103,27 @@ class mediawiki::php (
         ensure => present
     }
 
+    # Temporarily install luasandbox from precompiled .deb until 4.2.1 is
+    # available through apt.
+    php::extension{ 'luasandbox':
+        package_name => '',
+    }
+
+    if !defined(Package['php-luasandbox']) {
+        file { '/opt/php-luasandbox_4.2.1-1_amd64.deb':
+            ensure => present,
+            source => 'puppet:///modules/mediawiki/php/php-luasandbox_4.2.1-1_amd64.deb',
+        }
+
+        # apt supports use of a source file
+        package { 'php-luasandbox':
+            ensure   => installed,
+            provider => apt,
+            source   => '/opt/php-luasandbox_4.2.1-1_amd64.deb',
+            require  => File['/opt/php-luasandbox_4.2.1-1_amd64.deb'],
+        }
+    }
+
     # Extensions that require configuration.
     php::extension {
         'xml':
