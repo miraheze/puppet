@@ -106,7 +106,7 @@ class mediawiki::php (
     # Temporarily install luasandbox from precompiled .deb until 4.2.1 is
     # available through apt.
     php::extension{ 'luasandbox':
-        package_name: '',
+        package_name => '',
     }
 
     if !defined(Package['php-luasandbox']) {
