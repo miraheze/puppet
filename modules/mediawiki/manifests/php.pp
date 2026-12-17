@@ -112,7 +112,7 @@ class mediawiki::php (
 
         # apt supports use of a source file
         package { 'php-luasandbox':
-            ensure   => installed,
+            ensure   => '>4.2.0',
             provider => apt,
             source   => '/opt/php-luasandbox_4.2.1-1_amd64.deb',
             require  => File['/opt/php-luasandbox_4.2.1-1_amd64.deb'],
