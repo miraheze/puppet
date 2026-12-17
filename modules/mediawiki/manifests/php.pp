@@ -93,7 +93,6 @@ class mediawiki::php (
     # but we prefer to handle the transitions with other tools than puppet.
     php::extension { [
         'apcu',
-        'luasandbox',
         'msgpack',
         'redis',
         'uuid',
@@ -105,10 +104,6 @@ class mediawiki::php (
 
     # Temporarily install luasandbox from precompiled .deb until 4.2.1 is
     # available through apt.
-    php::extension{ 'luasandbox':
-        package_name => '',
-    }
-
     if !defined(Package['php-luasandbox']) {
         file { '/opt/php-luasandbox_4.2.1-1_amd64.deb':
             ensure => present,
@@ -122,6 +117,11 @@ class mediawiki::php (
             source   => '/opt/php-luasandbox_4.2.1-1_amd64.deb',
             require  => File['/opt/php-luasandbox_4.2.1-1_amd64.deb'],
         }
+    }
+
+    php::extension{ 'luasandbox':
+        ensure       => 'present',
+        package_name => '',
     }
 
     # Extensions that require configuration.
