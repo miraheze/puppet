@@ -63,7 +63,7 @@ class mediawiki::deploy {
     stdlib::ensure_packages(
         'langcodes',
         {
-            ensure   => '3.5.1',
+            ensure   => '3.5.2',
             provider => 'pip3',
             install_options => [
                 '--break-system-packages',
