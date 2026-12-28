@@ -854,9 +854,6 @@ sub vcl_deliver {
 		set resp.http.X-Robots-Tag = "noindex";
 	}
 
-	# Disable Google ad targeting (FLoC)
-	set resp.http.Permissions-Policy = "interest-cohort=(), browsing-topics=()";
-
 	# The CSP setting was moved from Varnish to MediaWiki. If MediaWiki somehow fails to set
 	# the header, fall back to using the old Varnish CSP.
 	if (resp.status != 304 && !resp.http.Content-Security-Policy) {
