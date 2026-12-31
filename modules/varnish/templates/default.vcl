@@ -456,7 +456,7 @@ sub vcl_recv {
 		return (pass);
 	}
 
-	if (req.http.Host ~ "^(.*\.)?mirabeta\.org") {
+	if (req.http.Host ~ "^(.*\.)?(mirabeta|nexttide)\.org") {
 		set req.backend_hint = test151;
 		return (pass);
 	}
@@ -672,12 +672,18 @@ sub vcl_backend_response {
 	}
 
 	# Cache 301 redirects for 12h (/, /wiki, /wiki/ redirects only)
-	if (beresp.status == 301 && bereq.url ~ "^/?(wiki/?)?$" && !beresp.http.Cache-Control ~ "no-cache") {
+	if (beresp.status == 301 && bereq.url ~ "^/?(wiki/?)?$" && !beresp.http.Cache-Control ~ "no-cache" && !beresp.http.X-Wiki-Redirect) {
 		set beresp.ttl = 43200s;
 	}
 
+	# Redirects from old wiki names set their own cache times. Do not serve
+	# them stale as the name can be used by a new wiki once they expire.
+	if (beresp.http.X-Wiki-Redirect) {
+		set beresp.grace = 0s;
+	}
+
 	# Cache robots.txt for 12 hours
-	if (bereq.url == "/robots.txt") {
+	if (bereq.url == "/robots.txt" && !beresp.http.X-Wiki-Redirect) {
 		set beresp.ttl = 43200s;
 	}
 
@@ -837,7 +843,7 @@ sub vcl_deliver {
 		call add_upload_cors_headers;
 	}
 
-	if ( req.http.Host != "static.wikitide.net" && ( req.url ~ "^/wiki/" || req.url ~ "^/w/index\.php"  || req.url ~ "^/\?title=" ) ) {
+	if ( req.http.Host != "static.wikitide.net" && !resp.http.X-Wiki-Redirect && ( req.url ~ "^/wiki/" || req.url ~ "^/w/index\.php"  || req.url ~ "^/\?title=" ) ) {
 		// ...but exempt CentralNotice banner special pages
 		if (req.url !~ "^/(wiki/|w/index\.php\?title=)?Special:Banner") {
 			set resp.http.Cache-Control = "private, s-maxage=0, max-age=0, must-revalidate, no-transform";
