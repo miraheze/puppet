@@ -100,6 +100,11 @@ class mediawiki::jobqueue::runner (
                 interval => '*-*-1/5 23:00:00',
             }
 
+            mediawiki::periodic_job { 'purge-expired-wiki-redirects':
+                command  => "/usr/bin/php /srv/mediawiki/${version}/maintenance/run.php CreateWiki:ManageRedirects --wiki metawiki --purge-expired",
+                interval => '*-*-* 00:30:00',
+            }
+
             mediawiki::periodic_job { 'fail-stalled-imports':
                 command  => "/usr/bin/php /srv/mediawiki/${version}/maintenance/run.php RequestImport:FailStalledImports --wiki metawiki",
                 interval => '*-*-* *:25:00',
@@ -144,6 +149,11 @@ class mediawiki::jobqueue::runner (
         }
 
         if $wiki == 'loginwikibeta' {
+            mediawiki::periodic_job { 'purge-expired-wiki-redirects':
+                command  => "/usr/bin/php /srv/mediawiki/${version}/maintenance/run.php CreateWiki:ManageRedirects --wiki metawikibeta --purge-expired",
+                interval => '*-*-* 00:30:00',
+            }
+
             mediawiki::periodic_job { 'purge-parsercache':
                 command  => "/usr/bin/php /srv/mediawiki/${version}/maintenance/run.php /srv/mediawiki/${version}/maintenance/purgeParserCache.php --wiki loginwikibeta --tag pc1 --age 1296000 --msleep 200",
                 interval => '*-*-* 00:00:00',
